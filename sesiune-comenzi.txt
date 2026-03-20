@@ -1,0 +1,106 @@
+SESIUNE DE LUCRU - COMENZI
+==========================
+
+EU: "Lansează un server local"
+CLAUDE: python -m http.server 8080
+
+---
+
+EU: "Conectează-mă la GitHub pe contul 2020nc"
+CLAUDE: gh auth status
+        gh auth login --web -h github.com
+
+---
+
+EU: "GitHub CLI"
+CLAUDE: (selectare metodă autentificare - browser)
+
+---
+
+EU: "gata" (confirmare autentificare GitHub)
+CLAUDE: (verificare login reușit - Logged in as 2020nc)
+
+---
+
+EU: "aș vrea să creăm un repo cu pagina noastră di server less"
+CLAUDE: git config --global user.name "2020nc"
+        git config --global user.email "neculactin@gmail.com"
+        git init
+        git add page1.html
+        git commit -m "Initial commit - pagina Bine ați venit"
+
+---
+
+EU: "Bine Ați Venit" (numele repo-ului)
+CLAUDE: gh repo create "Bine-Ati-Venit" --public --source=. --remote=origin --push
+
+---
+
+EU: "Aș vrea să facem puși în Vercel la această pagină"
+CLAUDE: npm install -g vercel
+        vercel login
+
+---
+
+EU: "da" (confirmare cont Vercel existent)
+CLAUDE: (deschidere PowerShell pentru autentificare interactivă)
+
+---
+
+EU: "gata" (confirmare autentificare Vercel)
+CLAUDE: vercel --yes --name "bine-ati-venit"
+        cp page1.html index.html
+        git add index.html
+        git commit -m "Add index.html for Vercel deployment"
+        git remote set-url origin "https://2020nc@github.com/2020nc/Bine-Ati-Venit.git"
+        gh auth setup-git
+        git push
+        vercel --prod --yes
+
+---
+
+EU: "Realizează un fișier txt cu ce am scris eu, iar după fiecare text scris de mine, tu scrie comanda ta."
+CLAUDE: (creat sesiune-comenzi.txt cu tot fluxul sesiunii)
+
+---
+
+EU: "Realizează un fișier docx cu acest fișier txt"
+CLAUDE: pip install python-docx
+        python sesiune-comenzi.py  → sesiune-comenzi.docx
+
+---
+
+EU: "Realizează un fișier pdf cu acest fișier docx. Să folosești fontă cu diacritice pentru limba română."
+CLAUDE: pip install reportlab
+        python sesiune-comenzi-pdf.py  → sesiune-comenzi.pdf
+        (folosit fontul Arial din Windows pentru diacritice românești)
+
+---
+
+EU: "Cum fac ca tu să poți vizualiza fișiere docx și pdf?"
+CLAUDE: (explicat că PDF-ul poate fi citit direct, docx necesită extensie VSCode - Docx Viewer)
+
+---
+
+EU: "Este instalat corect claude?"
+CLAUDE: npm list -g @anthropic-ai/claude-code
+
+---
+
+EU: "da" (instalare Claude Code CLI)
+CLAUDE: npm install -g @anthropic-ai/claude-code
+
+---
+
+EU: "Este ultima versiune de claude?"
+CLAUDE: npm show @anthropic-ai/claude-code version
+        → versiunea curentă: 2.1.79 (ultima disponibilă)
+
+---
+
+REZULTATE FINALE:
+- Server local:  http://localhost:8080/page1.html
+- GitHub:        https://github.com/2020nc/Bine-Ati-Venit
+- Vercel (live): https://bine-ati-venit-taupe.vercel.app
+- Documentație:  sesiune-comenzi.txt / .docx / .pdf
+- Claude Code:   versiunea 2.1.79 instalată global
